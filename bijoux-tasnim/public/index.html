@@ -1,0 +1,83 @@
+<!doctype html><html lang="fr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Bijoux Tasnim — Bijoux élégants au Maroc</title>
+<meta name="description" content="Bijoux et accessoires pour femmes au Maroc. Paiement à la livraison, commande simple par WhatsApp.">
+<meta property="og:title" content="Bijoux Tasnim"><meta property="og:description" content="Bijoux et accessoires pour femmes au Maroc. Paiement à la livraison."><meta property="og:type" content="website"><meta name="theme-color" content="#0d2240">
+<style>
+:root{--navy:#0d2240;--ink:#1a2233;--beige:#f3eadb;--sand:#e6d8bf;--gold:#a97f2a;--paper:#fbf7ef}
+*{box-sizing:border-box}body{margin:0;background:var(--paper);color:var(--ink);font:16px/1.55 -apple-system,system-ui,"Segoe UI",sans-serif;padding-bottom:env(safe-area-inset-bottom)}
+h1,h2,h3,.logo{font-family:Georgia,"Times New Roman",serif;font-weight:600;line-height:1.2}a{color:inherit}
+header{position:sticky;top:0;z-index:5;background:var(--navy);color:var(--beige);display:flex;align-items:center;gap:12px;padding:calc(10px + env(safe-area-inset-top)) 16px 10px}
+.logo{font-size:21px;text-decoration:none;flex:1;color:var(--beige)}.logo img{height:34px;vertical-align:middle}
+header button,header a.b{background:none;border:1px solid #c9a95d;color:var(--beige);border-radius:20px;padding:7px 13px;font-size:14px;text-decoration:none;min-height:40px}
+main{max-width:980px;margin:0 auto;padding:0 16px 40px}
+.hero{background:var(--navy) center/cover;color:var(--beige);margin:0 -16px 20px;padding:44px 22px 36px;border-bottom:4px solid var(--gold)}.hero h1{font-size:32px;margin:0 0 8px;max-width:14em}.hero p{margin:0;opacity:.85;max-width:30em}
+.bar{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:14px}.bar input,.bar select{flex:1 1 150px;padding:11px;border:1px solid var(--sand);border-radius:8px;font-size:16px;background:#fff}
+.chips{display:flex;gap:8px;overflow-x:auto;margin-bottom:14px}.chips button{white-space:nowrap;border:1px solid var(--sand);background:#fff;border-radius:20px;padding:8px 14px;font-size:14px;min-height:38px}.chips .on{background:var(--navy);color:var(--beige);border-color:var(--navy)}
+.grid{display:grid;grid-template-columns:repeat(2,1fr);gap:12px}@media(min-width:700px){.grid{grid-template-columns:repeat(3,1fr);gap:18px}}
+.card{background:#fff;border:1px solid var(--sand);border-radius:6px;overflow:hidden;text-decoration:none;display:block}.card .im,.big{aspect-ratio:1;background:var(--beige);display:flex;align-items:center;justify-content:center}
+.card img,.big img{width:100%;height:100%;object-fit:cover}.ph{font:48px Georgia,serif;color:var(--gold)}.card div.t{padding:10px 12px 12px}.card h3{font-size:15px;margin:0 0 4px}
+.pr{color:var(--gold);font-weight:700}.pr s{color:#8a8a8a;font-weight:400;margin-inline-start:6px}
+.btn{display:block;width:100%;background:var(--navy);color:var(--beige);border:0;border-radius:8px;padding:14px;font-size:17px;text-align:center;text-decoration:none;min-height:50px}.btn.g{background:#1e7a4a}.btn[disabled]{opacity:.5}
+.row{display:flex;gap:12px;align-items:center;padding:12px 0;border-bottom:1px solid var(--sand)}.row img{width:64px;height:64px;object-fit:cover;border-radius:6px}.row .i{flex:1}
+.q button{width:34px;height:34px;border-radius:50%;border:1px solid var(--sand);background:#fff;font-size:18px}
+label{display:block;margin:12px 0 4px;font-size:14px}input,textarea{width:100%;padding:12px;border:1px solid var(--sand);border-radius:8px;font:inherit;background:#fff}
+.sum{background:var(--beige);border-radius:8px;padding:14px;margin:14px 0}.sum div{display:flex;justify-content:space-between}.sum .tot{font-weight:700;font-size:18px;margin-top:6px}
+.two{display:grid;gap:20px}@media(min-width:700px){.two{grid-template-columns:1fr 1fr}}
+footer{background:var(--navy);color:var(--beige);padding:24px 16px;text-align:center;font-size:14px}footer a{margin:0 8px}.err{color:#a11;margin:8px 0}.hp{position:absolute;left:-9999px}
+pre{white-space:pre-wrap;font:inherit}.empty{text-align:center;padding:40px 0;color:#666}
+:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+</style></head><body>
+<header><a class="logo" href="#/" id="lg"></a><button id="lb" aria-label="Langue"></button><a class="b" href="#/cart" id="ct"></a></header>
+<main id="app"></main><footer id="ft"></footer>
+<script>
+const T={fr:{home:'Accueil',cart:'Panier',search:'Rechercher un bijou…',all:'Tout',add:'Ajouter au panier',soon:'Prix à confirmer',out:'Épuisé',total:'Total',sub:'Sous-total',del:'Livraison',free:'Offerte',co:'Commander',name:'Nom complet',phone:'Téléphone (06… ou 07…)',city:'Ville',addr:'Adresse de livraison',note:'Remarque (facultatif)',send:'Confirmer la commande',okT:'Merci, commande reçue',okM:'Nous vous appellerons pour confirmer la livraison. Vous payez à la réception.',ref:'Référence',wa:'Commander par WhatsApp',empty:'Votre panier est vide.',none:'Aucun produit pour le moment.',n:'Nouveautés',pa:'Prix croissant',pd:'Prix décroissant',about:'À propos',delivery:'Livraison',returns:'Retours',faq:'FAQ',cod:'Paiement à la livraison',rm:'Retirer',err:'Vérifiez vos informations (téléphone marocain, adresse) puis réessayez.',back:'← Retour',lang:'العربية',stock:'Produit indisponible : ',dh:'DH'},
+ar:{home:'الرئيسية',cart:'السلة',search:'ابحثي عن مجوهرات…',all:'الكل',add:'أضيفي إلى السلة',soon:'السعر قريباً',out:'نفد',total:'المجموع',sub:'المجموع الجزئي',del:'التوصيل',free:'مجاني',co:'إتمام الطلب',name:'الاسم الكامل',phone:'الهاتف (06… أو 07…)',city:'المدينة',addr:'عنوان التوصيل',note:'ملاحظة (اختياري)',send:'تأكيد الطلب',okT:'شكراً، تم استلام طلبك',okM:'سنتصل بكِ لتأكيد التوصيل. الدفع عند الاستلام.',ref:'المرجع',wa:'اطلبي عبر واتساب',empty:'سلتك فارغة.',none:'لا توجد منتجات حالياً.',n:'الأحدث',pa:'السعر تصاعدياً',pd:'السعر تنازلياً',about:'من نحن',delivery:'التوصيل',returns:'الإرجاع',faq:'الأسئلة الشائعة',cod:'الدفع عند الاستلام',rm:'حذف',err:'تحققي من المعلومات (هاتف مغربي، العنوان) وأعيدي المحاولة.',back:'رجوع →',lang:'Français',stock:'منتج غير متوفر: ',dh:'درهم'}};
+const $=s=>document.querySelector(s),esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+let L=localStorage.L||'fr',S={},P=[],C=JSON.parse(localStorage.C||'[]'),F={q:'',cat:'',sort:''};
+const t=k=>T[L][k],s=k=>S[k+'_'+L]||S[k+'_fr']||'',nm=p=>L==='ar'&&p.name_ar?p.name_ar:p.name_fr,ds=p=>L==='ar'&&p.desc_ar?p.desc_ar:p.desc_fr;
+const fmt=n=>n+' '+t('dh'),pr=p=>p.price>0?fmt(p.price)+(p.old_price>p.price?`<s>${fmt(p.old_price)}</s>`:''):t('soon'),save=()=>{localStorage.C=JSON.stringify(C);head()};
+const img=(p,w)=>{const u=(p.images||[])[0];return u?`<img src="${esc(u)}${u.includes('imagekit.io')?'?tr=w-'+w+',q-80':''}" alt="${esc(nm(p))}" loading="lazy">`:`<div class="ph">${esc(nm(p)[0]||'T')}</div>`};
+const lines=()=>C.map(i=>({p:P.find(x=>x.id==i.id),q:i.qty})).filter(l=>l.p);
+const sums=()=>{const sub=lines().reduce((a,l)=>a+l.p.price*l.q,0),fee=+S.delivery_fee||0,min=+S.free_delivery_min||0,d=sub>0&&min>0&&sub>=min?0:fee;return{sub,d,tot:sub+d}};
+const wa=()=>(S.whatsapp||'').replace(/\D/g,'');
+function head(){document.documentElement.lang=L;document.documentElement.dir=L==='ar'?'rtl':'ltr';
+ $('#lg').innerHTML=S.logo_url?`<img src="${esc(S.logo_url)}" alt="${esc(S.store_name)}">`:esc(S.store_name||'Bijoux Tasnim');
+ $('#lb').textContent=t('lang');$('#ct').textContent=t('cart')+' ('+C.reduce((a,i)=>a+i.qty,0)+')';
+ const link=(u,x)=>u?`<a href="${esc(u)}" rel="noopener">${x}</a>`:'';
+ $('#ft').innerHTML=['about','delivery','returns','faq'].map(k=>`<a href="#/page/${k}">${t(k)}</a>`).join('')+`<p>${t('cod')} · ${esc(S.store_name||'')}</p><p>${link(S.instagram,'Instagram')}${link(S.tiktok,'TikTok')}${link(S.facebook,'Facebook')}${wa()?link('https://wa.me/'+wa(),'WhatsApp'):''}${S.email?link('mailto:'+S.email,esc(S.email)):''}</p>`}
+function grid(){let l=P.filter(p=>(!F.cat||p.category===F.cat)&&nm(p).toLowerCase().includes(F.q.toLowerCase()));
+ if(F.sort==='pa')l.sort((a,b)=>a.price-b.price);if(F.sort==='pd')l.sort((a,b)=>b.price-a.price);
+ $('#grid').innerHTML=l.length?l.map(p=>`<a class="card" href="#/p/${p.id}"><div class="im">${img(p,500)}</div><div class="t"><h3>${esc(nm(p))}</h3><span class="pr">${pr(p)}</span></div></a>`).join(''):`<p class="empty">${t('none')}</p>`}
+function home(){const cats=[...new Set(P.map(p=>p.category).filter(Boolean))];
+ $('#app').innerHTML=`<section class="hero" ${S.banner_url?`style="background-image:linear-gradient(#0d2240cc,#0d2240cc),url('${esc(S.banner_url)}')"`:''}><h1>${esc(s('hero_title'))}</h1><p>${esc(s('hero_sub'))}</p></section>
+ <div class="bar"><input id="q" type="search" placeholder="${t('search')}" value="${esc(F.q)}"><select id="so"><option value="">${t('n')}</option><option value="pa">${t('pa')}</option><option value="pd">${t('pd')}</option></select></div>
+ <div class="chips"><button class="${F.cat?'':'on'}" data-c="">${t('all')}</button>${cats.map(c=>`<button class="${F.cat===c?'on':''}" data-c="${esc(c)}">${esc(c)}</button>`).join('')}</div><div class="grid" id="grid"></div>`;
+ $('#so').value=F.sort;$('#q').oninput=e=>{F.q=e.target.value;grid()};$('#so').onchange=e=>{F.sort=e.target.value;grid()};
+ document.querySelectorAll('.chips button').forEach(b=>b.onclick=()=>{F.cat=b.dataset.c;home()});grid()}
+function prod(id){const p=P.find(x=>x.id==id);if(!p)return location.hash='#/';document.title=nm(p)+' — '+(S.store_name||'');
+ const ok=p.price>0&&p.stock>0,im=p.images||[];
+ $('#app').innerHTML=`<p><a href="#/">${t('back')}</a></p><div class="two"><div><div class="big" id="bg">${img(p,900)}</div><div class="chips" style="margin-top:8px">${im.map((u,i)=>`<button data-i="${i}">${i+1}</button>`).join('')}</div></div><div><h1>${esc(nm(p))}</h1><p class="pr" style="font-size:20px">${pr(p)}</p><pre>${esc(ds(p))}</pre><button class="btn" id="ad" ${ok?'':'disabled'}>${p.price>0&&p.stock<=0?t('out'):ok?t('add'):t('soon')}</button><p>${t('cod')}</p></div></div>`;
+ document.querySelectorAll('[data-i]').forEach(b=>b.onclick=()=>$('#bg').innerHTML=`<img src="${esc(im[b.dataset.i])}" alt="">`);
+ if(ok)$('#ad').onclick=()=>{const c=C.find(i=>i.id==p.id);c?c.qty=Math.min(10,c.qty+1):C.push({id:p.id,qty:1});save();location.hash='#/cart'}}
+function cart(){const ls=lines(),m=sums();
+ if(!ls.length){$('#app').innerHTML=`<p class="empty">${t('empty')}</p><a class="btn" href="#/">${t('home')}</a>`;return}
+ const msg=ls.map(l=>`${l.q} x ${nm(l.p)}`).join('\n')+`\n${t('total')}: ${fmt(m.tot)}`;
+ $('#app').innerHTML=`<h2>${t('cart')}</h2>`+ls.map(l=>`<div class="row"><div style="width:64px">${img(l.p,128)}</div><div class="i"><b>${esc(nm(l.p))}</b><br><span class="pr">${fmt(l.p.price)}</span></div><div class="q"><button data-a="-" data-id="${l.p.id}">−</button> ${l.q} <button data-a="+" data-id="${l.p.id}">+</button></div></div>`).join('')+
+ `<div class="sum"><div><span>${t('sub')}</span><span>${fmt(m.sub)}</span></div><div><span>${t('del')}</span><span>${m.d?fmt(m.d):t('free')}</span></div><div class="tot"><span>${t('total')}</span><span>${fmt(m.tot)}</span></div></div><a class="btn" href="#/checkout">${t('co')}</a>${wa()?`<p><a class="btn g" href="https://wa.me/${wa()}?text=${encodeURIComponent(msg)}" rel="noopener">${t('wa')}</a></p>`:''}`;
+ document.querySelectorAll('[data-a]').forEach(b=>b.onclick=()=>{const c=C.find(i=>i.id==b.dataset.id);c.qty+=b.dataset.a==='+'?1:-1;C=C.filter(i=>i.qty>0&&i.qty<=10||i.qty>10&&(i.qty=10));save();cart()})}
+function checkout(){const m=sums();if(!lines().length)return location.hash='#/cart';
+ $('#app').innerHTML=`<h2>${t('co')}</h2><form id="f"><input class="hp" name="website" tabindex="-1" autocomplete="off"><label>${t('name')}</label><input name="name" required maxlength="80" autocomplete="name"><label>${t('phone')}</label><input name="phone" required type="tel" inputmode="tel" autocomplete="tel"><label>${t('city')}</label><input name="city" required maxlength="60" autocomplete="address-level2"><label>${t('addr')}</label><textarea name="address" required rows="3" maxlength="250"></textarea><label>${t('note')}</label><input name="note" maxlength="300">
+ <div class="sum"><div><span>${t('del')}</span><span>${m.d?fmt(m.d):t('free')}</span></div><div class="tot"><span>${t('total')} (${t('cod')})</span><span>${fmt(m.tot)}</span></div></div><div class="err" id="er" role="alert"></div><button class="btn" id="sb">${t('send')}</button></form>`;
+ $('#f').onsubmit=async e=>{e.preventDefault();$('#sb').disabled=true;$('#er').textContent='';const b=Object.fromEntries(new FormData(e.target));b.items=C;
+  try{const r=await fetch('/api/order',{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify(b)}),j=await r.json();
+   if(!r.ok)throw j;sessionStorage.last=JSON.stringify(j);C=[];save();location.hash='#/done/'+j.ref}
+  catch(x){$('#er').textContent=(x.error==='unavailable'?t('stock')+(x.name||''):t('err'));$('#sb').disabled=false}}}
+function done(ref){const j=JSON.parse(sessionStorage.last||'{}');$('#app').innerHTML=`<div class="empty"><h2>${t('okT')}</h2><p>${t('ref')} : <b>${esc(ref)}</b></p>${j.total?`<p>${t('total')} : <b>${fmt(j.total)}</b></p>`:''}<p>${t('okM')}</p>${wa()?`<a class="btn g" href="https://wa.me/${wa()}?text=${encodeURIComponent(t('ref')+' '+ref)}" rel="noopener">WhatsApp</a>`:''}</div>`}
+function page(k){$('#app').innerHTML=`<p><a href="#/">${t('back')}</a></p><h2>${t(k)}</h2><pre>${esc(s('page_'+k))}</pre>`}
+function route(){const h=location.hash.split('/');document.title=(S.store_name||'Bijoux Tasnim');scrollTo(0,0);
+ if(h[1]==='p')prod(h[2]);else if(h[1]==='cart')cart();else if(h[1]==='checkout')checkout();else if(h[1]==='done')done(h[2]);else if(h[1]==='page')page(h[2]);else home()}
+$('#lb').onclick=()=>{L=L==='fr'?'ar':'fr';localStorage.L=L;head();route()};
+addEventListener('hashchange',route);
+fetch('/api/store').then(r=>r.json()).then(d=>{S=d.settings;P=d.products;C=C.filter(i=>P.some(p=>p.id==i.id));head();route()}).catch(()=>{$('#app').innerHTML='<p class="empty">Connexion impossible. Réessayez. / تعذر الاتصال</p>'});
+head();
+</script></body></html>

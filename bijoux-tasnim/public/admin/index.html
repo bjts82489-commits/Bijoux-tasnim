@@ -1,0 +1,60 @@
+<!doctype html><html lang="fr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="robots" content="noindex"><title>Administration — Bijoux Tasnim</title>
+<style>
+:root{--navy:#0d2240;--beige:#f3eadb;--sand:#e6d8bf;--gold:#a97f2a}*{box-sizing:border-box}
+body{margin:0;background:#fbf7ef;color:#1a2233;font:16px/1.5 -apple-system,system-ui,sans-serif;padding-bottom:env(safe-area-inset-bottom)}
+header{background:var(--navy);color:var(--beige);padding:calc(10px + env(safe-area-inset-top)) 16px 0;position:sticky;top:0;z-index:5}header h1{font:600 18px Georgia,serif;margin:0 0 8px}
+nav{display:flex;gap:4px}nav button{flex:1;background:none;border:0;color:var(--beige);padding:12px 4px;font-size:15px;border-bottom:3px solid transparent;min-height:46px}nav .on{border-color:#c9a95d;font-weight:700}
+main{max-width:720px;margin:0 auto;padding:14px 16px 60px}.card{background:#fff;border:1px solid var(--sand);border-radius:10px;padding:14px;margin-bottom:12px}
+input,textarea,select{width:100%;padding:12px;border:1px solid var(--sand);border-radius:8px;font:inherit;background:#fff;margin:2px 0 10px}label{font-size:14px;color:#555}
+button.b{background:var(--navy);color:var(--beige);border:0;border-radius:8px;padding:13px 16px;font-size:16px;min-height:48px;width:100%}button.s{background:#fff;border:1px solid var(--sand);border-radius:8px;padding:9px 12px;font-size:14px;min-height:40px}button.d{color:#a11}
+.st{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-bottom:12px}.st div{background:#fff;border:1px solid var(--sand);border-radius:10px;padding:10px;text-align:center}.st b{display:block;font-size:22px}
+.th{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:10px}.th div{width:96px;text-align:center;font-size:12px}.th img{width:96px;height:96px;object-fit:cover;border-radius:8px;display:block}.th .m img{outline:3px solid var(--gold)}
+.msg{padding:10px;border-radius:8px;margin-bottom:10px;background:#e7f4ec}.msg.e{background:#fbe7e7}.sp{display:flex;justify-content:space-between;gap:8px;align-items:center}
+h2{font:600 18px Georgia,serif;margin:18px 0 8px}.row2{display:grid;grid-template-columns:1fr 1fr;gap:10px}.tag{font-size:12px;background:var(--beige);border-radius:10px;padding:2px 8px}
+</style></head><body>
+<header><h1>Bijoux Tasnim — Administration</h1><nav id="nv" hidden><button data-t="o" class="on">Commandes</button><button data-t="p">Produits</button><button data-t="s">Réglages</button><button id="lo">Sortir</button></nav></header>
+<main id="app"></main>
+<script>
+const $=s=>document.querySelector(s),esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const ST={new:'Nouvelle',confirmed:'Confirmée',shipped:'Expédiée',delivered:'Livrée',cancelled:'Annulée'};
+let tab='o',E=null;
+async function api(p,m='GET',b){const r=await fetch('/api/admin'+p,{method:m,headers:b&&!(b instanceof FormData)?{'content-type':'application/json'}:{},body:b instanceof FormData?b:b&&JSON.stringify(b)});
+ if(r.status===401){login();throw 0}const j=await r.json();if(!r.ok)throw j;return j}
+const note=(t,e)=>{const d=document.createElement('div');d.className='msg'+(e?' e':'');d.textContent=t;$('#app').prepend(d);scrollTo(0,0);setTimeout(()=>d.remove(),4000)};
+function login(){$('#nv').hidden=true;$('#app').innerHTML=`<div class="card"><h2>Connexion</h2><label>Mot de passe administrateur</label><input id="pw" type="password" autocomplete="current-password"><div id="le" style="color:#a11"></div><button class="b" id="lg">Se connecter</button></div>`;
+ const go=async()=>{try{await fetch('/api/admin/login',{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify({password:$('#pw').value})}).then(async r=>{if(!r.ok)throw await r.json()});start()}catch(e){$('#le').textContent=e.error||'Erreur'}};
+ $('#lg').onclick=go;$('#pw').onkeydown=e=>e.key==='Enter'&&go()}
+function start(){$('#nv').hidden=false;show()}
+document.querySelectorAll('nav [data-t]').forEach(b=>b.onclick=()=>{tab=b.dataset.t;E=null;show()});
+$('#lo').onclick=async()=>{await fetch('/api/admin/logout');login()};
+function show(){document.querySelectorAll('nav [data-t]').forEach(b=>b.classList.toggle('on',b.dataset.t===tab));({o:orders,p:products,s:settings})[tab]()}
+async function orders(){const o=await api('/orders'),today=new Date().toISOString().slice(0,10),live=o.filter(x=>x.status!=='cancelled');
+ $('#app').innerHTML=`<div class="st"><div><b>${o.filter(x=>x.status==='new').length}</b>nouvelles</div><div><b>${o.filter(x=>x.created_at.startsWith(today)).length}</b>aujourd'hui</div><div><b>${live.reduce((a,x)=>a+x.total,0)}</b>DH total</div></div>`+
+ (o.length?o.map(x=>`<div class="card"><div class="sp"><b>${esc(x.ref)}</b><span class="tag">${esc(x.created_at)}</span></div><p><b>${esc(x.name)}</b><br><a href="tel:${esc(x.phone)}">${esc(x.phone)}</a> · <a href="https://wa.me/${esc(x.phone.replace(/^0/,'212').replace(/\D/g,''))}">WhatsApp</a><br>${esc(x.city)} — ${esc(x.address)}${x.note?'<br><i>'+esc(x.note)+'</i>':''}</p><p>${x.items.map(i=>`${i.qty} × ${esc(i.name)} (${i.price} DH)`).join('<br>')}</p><p>Livraison ${x.delivery} DH · <b>Total ${x.total} DH</b> (à encaisser)</p><select data-id="${x.id}">${Object.entries(ST).map(([k,v])=>`<option value="${k}" ${x.status===k?'selected':''}>${v}</option>`).join('')}</select></div>`).join(''):'<p>Aucune commande pour le moment.</p>');
+ document.querySelectorAll('select[data-id]').forEach(s=>s.onchange=async()=>{try{await api('/orders/'+s.dataset.id,'PATCH',{status:s.value});note('Statut mis à jour')}catch(e){note('Erreur',1)}})}
+async function products(){if(E)return pform();const p=await api('/products');
+ $('#app').innerHTML=`<button class="b" id="nw">+ Ajouter un produit</button><h2>Mes produits (${p.length})</h2>`+p.map(x=>`<div class="card sp"><div><b>${esc(x.name_fr)}</b><br>${x.price>0?x.price+' DH':'<span style="color:#a11">prix à définir</span>'} · stock ${x.stock} · ${x.active?'visible':'masqué'}</div><button class="s" data-e="${x.id}">Modifier</button></div>`).join('');
+ $('#nw').onclick=()=>{E={name_fr:'',price:0,stock:1,active:1,images:[]};products()};
+ document.querySelectorAll('[data-e]').forEach(b=>b.onclick=()=>{E=p.find(x=>x.id==b.dataset.e);products()})}
+function pform(){const x=E,f=(k,l,t='text')=>`<label>${l}</label><input id="f_${k}" type="${t}" value="${esc(x[k]??'')}">`;
+ $('#app').innerHTML=`<div class="card"><h2>${x.id?'Modifier':'Nouveau'} produit</h2><div class="th" id="th"></div><label>Ajouter une photo (depuis l'iPhone)</label><input type="file" id="up" accept="image/*"><p style="font-size:13px">★ = photo principale (affichée en premier).</p>
+ ${f('name_fr','Nom (français)')}${f('name_ar','Nom (arabe, facultatif)')}<label>Description (français)</label><textarea id="f_desc_fr" rows="4">${esc(x.desc_fr||'')}</textarea><label>Description (arabe)</label><textarea id="f_desc_ar" rows="3" dir="rtl">${esc(x.desc_ar||'')}</textarea>
+ <div class="row2">${f('price','Prix (DH)','number')}${f('old_price','Ancien prix (DH, facultatif)','number')}${f('stock','Stock','number')}${f('category','Catégorie (ex: colliers)')}</div>
+ <label><input type="checkbox" id="f_active" ${x.active?'checked':''} style="width:auto"> Visible dans la boutique</label><button class="b" id="sv">Enregistrer</button><p><button class="s" id="cn">Annuler</button> ${x.id?'<button class="s d" id="dl">Supprimer</button>':''}</p></div>`;
+ const th=()=>{$('#th').innerHTML=x.images.map((u,i)=>`<div class="${i?'':'m'}"><img src="${esc(u)}${u.includes('imagekit.io')?'?tr=w-200':''}" alt=""><button class="s" data-m="${i}">★</button><button class="s d" data-r="${i}">✕</button></div>`).join('');
+  document.querySelectorAll('[data-m]').forEach(b=>b.onclick=()=>{const[u]=x.images.splice(b.dataset.m,1);x.images.unshift(u);th()});document.querySelectorAll('[data-r]').forEach(b=>b.onclick=()=>{x.images.splice(b.dataset.r,1);th()})};th();
+ $('#up').onchange=async e=>{const fd=new FormData();fd.append('file',e.target.files[0]);note('Envoi de la photo…');try{x.images.push((await api('/upload','POST',fd)).url);th();note('Photo ajoutée (pensez à enregistrer)')}catch(er){note(er.error||'Échec',1)}};
+ $('#cn').onclick=()=>{E=null;products()};
+ if(x.id)$('#dl').onclick=async()=>{if(confirm('Supprimer ce produit ?')){await api('/products/'+x.id,'DELETE');E=null;products()}};
+ $('#sv').onclick=async()=>{const b={images:x.images,active:$('#f_active').checked};['name_fr','name_ar','desc_fr','desc_ar','price','old_price','stock','category'].forEach(k=>b[k]=$('#f_'+k).value);
+  try{x.id?await api('/products/'+x.id,'PUT',b):await api('/products','POST',b);E=null;products().then(()=>note('Produit enregistré'))}catch(er){note('Erreur',1)}}}
+const SET=[['Coordonnées',[['whatsapp','Numéro WhatsApp (international, ex: 2126XXXXXXXX)'],['phone','Téléphone'],['email','Email'],['instagram','Lien Instagram'],['tiktok','Lien TikTok'],['facebook','Lien Facebook']]],
+['Livraison',[['delivery_fee','Frais de livraison (DH)'],['free_delivery_min','Livraison offerte dès (DH, 0 = jamais)']]],
+['Marque et accueil',[['store_name','Nom de la boutique'],['logo_url','Logo (URL)','img'],['banner_url','Bannière accueil (URL)','img'],['hero_title_fr','Titre accueil (FR)'],['hero_title_ar','Titre accueil (AR)'],['hero_sub_fr','Sous-titre accueil (FR)','a'],['hero_sub_ar','Sous-titre accueil (AR)','a']]],
+['Pages d\'information',[['page_about_fr','À propos (FR)','a'],['page_about_ar','À propos (AR)','a'],['page_delivery_fr','Livraison (FR)','a'],['page_delivery_ar','Livraison (AR)','a'],['page_returns_fr','Retours et échanges (FR)','a'],['page_returns_ar','Retours et échanges (AR)','a'],['page_faq_fr','FAQ (FR)','a'],['page_faq_ar','FAQ (AR)','a']]]];
+async function settings(){const v=await api('/settings');
+ $('#app').innerHTML=SET.map(([g,ks])=>`<h2>${g}</h2><div class="card">${ks.map(([k,l,t])=>`<label>${l}</label>${t==='a'?`<textarea id="s_${k}" rows="4">${esc(v[k]||'')}</textarea>`:`<input id="s_${k}" value="${esc(v[k]||'')}">`}${t==='img'?`<input type="file" accept="image/*" data-u="${k}">`:''}`).join('')}</div>`).join('')+'<button class="b" id="ss">Enregistrer les réglages</button>';
+ document.querySelectorAll('[data-u]').forEach(i=>i.onchange=async()=>{const fd=new FormData();fd.append('file',i.files[0]);note('Envoi…');try{$('#s_'+i.dataset.u).value=(await api('/upload','POST',fd)).url;note('Image envoyée (pensez à enregistrer)')}catch(e){note(e.error||'Échec',1)}});
+ $('#ss').onclick=async()=>{const b={};SET.forEach(([,ks])=>ks.forEach(([k])=>b[k]=$('#s_'+k).value));try{await api('/settings','PUT',b);note('Réglages enregistrés')}catch(e){note('Erreur',1)}}}
+api('/orders').then(start).catch(e=>{if(e!==0)$('#app').innerHTML='<div class="card">Le tableau de bord est indisponible. Vérifiez la configuration Cloudflare Pages, la base D1 et les secrets requis.</div>'});
+</script></body></html>
