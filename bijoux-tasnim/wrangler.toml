@@ -5,4 +5,4 @@ pages_build_output_dir = "public"
 [[d1_databases]]
 binding = "DB"
 database_name = "bijoux-tasnim"
-database_id = "REPLACE_WITH_D1_ID"   # printed by: npx wrangler d1 create bijoux-tasnim
+database_id = "6e76ada9-cffe-4fb5-a752-0e1ffabea648"   # printed by: npx wrangler d1 create bijoux-tasnim
